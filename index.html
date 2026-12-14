@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f7efe4" />
+    <title>Sonora · Sage Studio</title>
+    <link rel="icon" href="/sun.svg" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <div class="studio">
+      <header>
+        <a href="./" class="brand" aria-label="Sonora home"
+          ><img src="/sun.svg" alt="" />sonora</a
+        >
+        <nav aria-label="Music">
+          <button id="home" class="selected">
+            <i data-lucide="play"></i>Player
+          </button>
+          <button id="library"><i data-lucide="layers"></i>Library</button>
+          <button id="favorites"><i data-lucide="heart"></i>Favorites</button>
+          <button class="green" id="add">
+            <i data-lucide="plus"></i>Add music
+          </button>
+        </nav>
+        <div class="compact">
+          <button aria-label="Search songs" id="search">
+            <i data-lucide="search"></i></button
+          ><button aria-label="Open queue" id="menu">
+            <i data-lucide="list-music"></i>
+          </button>
+        </div>
+      </header>
+      <main>
+        <div class="stage">
+          <div id="deck">
+            <div class="disc">
+              <div class="spin"><img id="label" alt="" src="/cover.svg" /></div>
+              <div class="pin"></div>
+            </div>
+            <div class="pivot"></div>
+            <svg id="arm" viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="ivory">
+                  <stop stop-color="#b49f85" />
+                  <stop offset=".27" stop-color="#fffef6" />
+                  <stop offset=".6" stop-color="#f3e9da" />
+                  <stop offset="1" stop-color="#b8a48e" />
+                </linearGradient>
+                <linearGradient id="stick" x1="0%" x2="100%" y1="0%" y2="35%">
+                  <stop stop-color="#f8eddb" />
+                  <stop offset=".5" stop-color="#fff9ef" />
+                  <stop offset="1" stop-color="#e3d1b8" />
+                </linearGradient>
+              </defs>
+              <g transform="translate(88 13) rotate(18)">
+                <path
+                  d="M0 0V35 Q0 45 -6 52L-12 59"
+                  fill="none"
+                  stroke="#a68d72"
+                  stroke-width="4.3"
+                />
+                <path
+                  d="M0 0V35 Q0 45 -6 52L-12 59"
+                  fill="none"
+                  stroke="url(#stick)"
+                  stroke-width="3.8"
+                />
+                <path
+                  d="M-1 0V35 Q-1 45 -7 52L-13 59"
+                  fill="none"
+                  stroke="white"
+                  stroke-opacity=".75"
+                  stroke-width=".6"
+                />
+                <rect
+                  fill="url(#ivory)"
+                  x="-3.4"
+                  y="-6"
+                  width="6.8"
+                  height="15"
+                  rx="3"
+                />
+                <g transform="translate(-12 59) rotate(40)">
+                  <rect
+                    x="-3.7"
+                    y="-5"
+                    width="7.4"
+                    height="18"
+                    rx="2"
+                    fill="url(#ivory)"
+                  />
+                  <rect
+                    x="-.55"
+                    y="7"
+                    width="1.1"
+                    height="4"
+                    rx=".5"
+                    fill="#3b3a2e"
+                  />
+                </g>
+              </g>
+            </svg>
+            <button id="power" aria-label="Toggle turntable"></button>
+          </div>
+          <div id="video" hidden>
+            <iframe
+              title="YouTube player"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </div>
+        </div>
+        <section class="player">
+          <div class="intro">
+            <div class="eyebrow" id="now">Now playing</div>
+            <h1 id="title">Night Drive</h1>
+            <div id="artist">Mira Vale</div>
+            <div class="extras">
+              <button id="heart" class="clay" aria-label="Favorite">
+                <i data-lucide="heart"></i></button
+              ><button id="eq" class="clay" aria-label="Equalizer">
+                <i data-lucide="audio-lines"></i>
+              </button>
+            </div>
+          </div>
+          <div id="wave" aria-hidden="true"></div>
+          <div class="time">
+            <span id="elapsed">0:00</span
+            ><input
+              aria-label="Seek"
+              id="seek"
+              type="range"
+              min="0"
+              max="100"
+              step=".01"
+              value="0"
+            /><span id="duration">0:00</span>
+          </div>
+          <div class="controls">
+            <button class="clay" aria-label="Shuffle" id="shuffle">
+              <i data-lucide="shuffle"></i>
+            </button>
+            <button class="clay" aria-label="Previous" id="prev">
+              <i data-lucide="skip-back"></i>
+            </button>
+            <button class="green" aria-label="Play" id="play">
+              <i data-lucide="play"></i>
+            </button>
+            <button class="clay" aria-label="Next" id="next">
+              <i data-lucide="skip-forward"></i>
+            </button>
+            <button class="clay" aria-label="Repeat" id="repeat">
+              <i data-lucide="repeat"></i>
+            </button>
+          </div>
+          <div class="volume">
+            <button id="mute" aria-label="Mute">
+              <i data-lucide="volume-2"></i></button
+            ><input
+              id="vol"
+              aria-label="Volume"
+              type="range"
+              min="0"
+              max="100"
+              value="72"
+            /><button id="max" aria-label="Maximum volume">
+              <i data-lucide="volume-2"></i>
+            </button>
+          </div>
+          <div id="ytInfo" hidden>
+            <div id="alternative" hidden></div>
+            <p role="status" id="ytMessage"></p>
+            <div class="ytActions">
+              <button class="clay" id="another" hidden>Try next version</button>
+              <a class="green" id="watch" target="_blank" rel="noopener"
+                >Watch on YouTube ↗</a
+              >
+              <a id="music" target="_blank" rel="noopener">YouTube Music ↗</a>
+              <button id="retry" hidden>Retry</button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <div class="queue">
+        <b>Up next</b
+        ><button id="up">
+          <img alt="" src="/cover.svg" /><span
+            ><strong></strong><small></small
+          ></span></button
+        ><button id="queue" class="clay" aria-label="View queue">
+          <i data-lucide="list-end"></i>
+        </button>
+      </div>
+    </div>
+    <dialog>
+      <div class="top">
+        <h2></h2>
+        <button id="close" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="status" role="status" hidden></div>
+  </body>
+</html>
